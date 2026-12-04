@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Court Sense – Volleyball Decision Trainer</title>
+<style>
+:root{--bg:#0e1a2b;--card:#16263f;--card2:#1d3150;--line:#2c4468;--ink:#eef3fb;--mute:#a6b8d1;--accent:#ffd23f;--blue:#2f6df6;--red:#e5484d;--t3:#2dd4a3;--t2:#4cc9f0;--t1:#ffb703;--t0:#ff6b6b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.45}
+main{max-width:780px;margin:0 auto;padding:16px 14px 48px}
+h1,h2,h3{margin:0}
+.brand{font-size:44px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.brand span{color:var(--accent)}
+.sub{color:var(--mute);font-size:18px;margin:8px 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.card h3{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1 1 150px;padding:12px 10px;border-radius:12px;border:2px solid var(--line);background:var(--card2);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.seg button small{display:block;color:var(--mute);font-weight:400}
+.seg button.on{border-color:var(--accent);background:#2a3a18;background:#33381a}
+.seg button:focus-visible,.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn{display:inline-block;padding:14px 26px;border:0;border-radius:12px;background:var(--accent);color:#1a1a1a;font:inherit;font-weight:800;font-size:18px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.steps{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.step{background:var(--card2);border-radius:12px;padding:12px}
+.step b{display:block;color:var(--accent);margin-bottom:2px}
+.muted{color:var(--mute)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;font-size:15px;color:var(--mute)}
+.top .score{color:var(--ink);font-weight:700}
+.pbar,.tbar{height:8px;background:var(--card2);border-radius:99px;overflow:hidden}
+.pbar i,.tbar i{display:block;height:100%;background:var(--t2);width:0;transition:width .3s}
+.tbar{margin:10px 0 4px}
+.tbar i{background:var(--t3);transition:none}
+.tbar.low i{background:var(--t0)}
+.chip{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--card2);border:1px solid var(--line);color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.qtitle{font-size:26px;font-weight:800;margin:8px 0 10px}
+svg{width:100%;height:auto;display:block;border-radius:12px;margin-bottom:12px}
+.sit{font-size:17px;margin:0 0 10px}
+.sit b{color:var(--accent)}
+.cue{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.cue span{font-size:13px;color:var(--mute);background:var(--card2);border-radius:8px;padding:4px 9px}
+.cue span b{color:var(--ink)}
+.ask{font-size:19px;font-weight:800;margin:6px 0 10px}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;text-align:left;padding:13px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card2);color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt .row{display:flex;gap:12px;align-items:flex-start}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--accent)}
+.opt .why{margin:10px 0 0 40px;font-size:15px;color:var(--ink)}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:6px;padding:2px 8px;margin-right:6px;color:#0b1320;text-transform:uppercase;letter-spacing:.04em}
+.t3{background:var(--t3)}.t2{background:var(--t2)}.t1{background:var(--t1)}.t0{background:var(--t0)}
+.opt.r3{border-color:var(--t3)}.opt.r2{border-color:var(--t2)}.opt.r1{border-color:var(--t1)}.opt.r0{border-color:var(--t0)}
+.opt.dim{opacity:.78}
+.opt.mine{box-shadow:0 0 0 3px var(--accent)}
+.pick{font-size:12px;font-weight:800;color:var(--accent);margin-left:6px;text-transform:uppercase}
+.fb{margin-top:14px;border-radius:14px;padding:14px;background:#1b2f4d;border:1px solid var(--line)}
+.fb h3{font-size:22px;margin-bottom:6px}
+.rule{margin:8px 0 14px;padding:10px 12px;border-left:4px solid var(--accent);background:var(--card2);border-radius:0 10px 10px 0}
+.rule b{color:var(--accent)}
+.big{font-size:64px;font-weight:900;line-height:1}
+.title2{font-size:28px;font-weight:900;color:var(--accent)}
+.cat{margin:10px 0}
+.cat .l{display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px}
+.cat .b{height:12px;border-radius:99px;background:var(--card2);overflow:hidden}
+.cat .b i{display:block;height:100%;background:var(--t2)}
+.rev{padding:10px 0;border-top:1px solid var(--line)}
+.rev:first-child{border-top:0}
+details summary{cursor:pointer;font-weight:700}
+details ul{margin:8px 0 0 18px;padding:0}
+details li{margin:6px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+[hidden]{display:none!important}
+@media(max-width:520px){.brand{font-size:34px}.qtitle{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<section id="start">
+  <h1 class="brand">Court <span>Sense</span></h1>
+  <p class="sub">Read the play. Make the call. Build your volleyball brain.</p>
+
+  <div class="card">
+    <h3>How it works</h3>
+    <div class="steps">
+      <div class="step"><b>1 · Look</b>Study the court diagram. Where is the ball? Who is open?</div>
+      <div class="step"><b>2 · Read</b>What is the other team doing? What does the situation tell you?</div>
+      <div class="step"><b>3 · Decide</b>Pick the play with the best odds. Then see <i>why</i> it is (or isn't) the best read.</div>
+    </div>
+    <p class="muted" style="margin:12px 0 0">There are no trick questions and several answers can be good. Smart decisions earn points, not just one "right" answer.</p>
+  </div>
+
+  <div class="card">
+    <h3>Choose your mode</h3>
+    <div class="seg" id="modeSeg" role="group" aria-label="Mode">
+      <button data-v="practice" class="on">Practice<small>No clock. Think it through.</small></button>
+      <button data-v="timed">Game speed<small>15 seconds. Decide like a match.</small></button>
+    </div>
+    <div class="seg" id="lenSeg" role="group" aria-label="Length" style="margin-top:8px">
+      <button data-v="6" class="on">Quick<small>6 plays</small></button>
+      <button data-v="11">Full game<small>all 11 plays</small></button>
+    </div>
+  </div>
+
+  <div class="actions" style="margin-bottom:14px">
+    <button class="btn" id="goBtn">Start</button>
+    <span class="muted" id="bestTxt" style="align-self:center"></span>
+  </div>
+
+  <details class="card">
+    <summary>For coaches &amp; parents: using this with a team</summary>
+    <ul>
+      <li><b>Vote first.</b> Show a play on a screen. Have everyone hold up 1–4 fingers before you reveal the answer.</li>
+      <li><b>Ask "why?"</b> Pick a player who chose a different option and ask what she saw. Her reasoning matters more than the answer.</li>
+      <li><b>Connect it to practice.</b> When a drill matches a scenario (free ball, seam call, blocking read), say so: "That's the Whose Ball play."</li>
+      <li><b>Praise the read,</b> not the result. A smart choice that fails is still a smart choice.</li>
+    </ul>
+  </details>
+</section>
+
+<section id="play" hidden>
+  <div class="top"><span id="prog"></span><span class="score" id="scoreTxt"></span></div>
+  <div class="pbar" aria-hidden="true"><i id="pfill"></i></div>
+  <div class="card" style="margin-top:12px">
+    <span class="chip" id="skill"></span>
+    <h2 class="qtitle" id="qtitle"></h2>
+    <div id="court"></div>
+    <p class="sit" id="sit"></p>
+    <div class="cue"><span><b>1 Look</b> where's the ball, who's open?</span><span><b>2 Read</b> what is the other team doing?</span><span><b>3 Decide</b> best odds wins.</span></div>
+    <div id="timer" hidden><div class="tbar" id="tbar"><i id="tfill"></i></div><div class="muted" style="font-size:13px" id="ttxt"></div></div>
+    <div class="ask">What's your call?</div>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb" hidden tabindex="-1" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="result" hidden></section>
+
+</main>
+
+<script>
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const X=m=>18+m*18, Y=m=>19+m*18;               /* court meters -> svg px (court is 18 x 9 m, net at x=9) */
+const u=(x,y,l,you)=>({t:'u',x,y,l,you});        /* your team */
+const o=(x,y,l)=>({t:'o',x,y,l});                /* opponent */
+const back=(a='D',b='L',c='D')=>[o(15.5,1.6,a),o(15,4.5,b),o(15.5,7.4,c)];
+const RATE={3:['Best read','t3'],2:['Good option','t2'],1:['Risky','t1'],0:['Rework it','t0']};
+
+/* ---------- the plays ---------- */
+const SCEN=[
+{id:'set',cat:'Setting',title:'Find the mismatch',
+ players:[u(7.7,6.4,'S',1),u(7,1.3,'OH'),u(7,4,'MB'),u(6.6,8,'RS'),u(4.5,4.6,'BR'),o(9.9,1.6,'#7'),o(9.9,4.3,'MB'),o(9.9,7.3,'OH'),...back()],
+ ball:[8.5,5.5],
+ text:`The score is tied 12–12 and the pass is <b>perfect</b>. You are the setter (S). Your best hitter is your outside hitter (OH, top of the picture). Their smallest blocker (<b>#7</b>) is lined up across from her, and their middle blocker is leaning toward your middle hitter (MB).`,
+ opts:[
+  {t:`Set a high ball to your outside hitter (OH).`,s:3,w:`Your best hitter faces their smallest blocker, and their middle is leaning the other way. Great setters hunt for the mismatch.`},
+  {t:`Set the back-row hitter (BR) for a pipe attack.`,s:2,w:`The back-row hitter has no blocker, which is smart. But a pipe needs perfect timing and is usually weaker than a one-on-one for your best hitter.`},
+  {t:`Set a quick ball to your middle (MB).`,s:1,w:`Their middle blocker is already leaning toward your middle hitter. You'd be setting into the most defended spot.`},
+  {t:`Dump it over the net yourself.`,s:0,w:`A dump is a surprise play, not a first choice. You'd waste a perfect pass and your best matchup.`}],
+ rule:`Find the mismatch: your best hitter against their weakest blocker.`},
+
+{id:'serve',cat:'Serving',title:'Pick your target',
+ players:[u(0.3,4.5,'SV',1),o(10.6,1.4,'S'),o(11.3,4.5,'MB'),o(10.8,7.5,'OH'),o(15.2,7.2,'#5'),o(14.6,4.5,'L'),o(15.2,2,'#1')],
+ ball:[1.2,3.9],
+ text:`You're serving (SV). In the last three rallies, their back-corner passer <b>#5</b> (bottom of the picture) shanked two passes. Their libero (L) passes everything well. Their setter (S) is up at the net.`,
+ opts:[
+  {t:`Float serve to #5, deep and in bounds.`,s:3,w:`Serve a person, not just a spot. A tough in-bounds serve at a struggling passer gives them a bad pass and a predictable offense.`},
+  {t:`Float serve into the seam between #5 and the libero.`,s:2,w:`Seams cause "whose ball?" confusion, which is good. But a passer who is already shaky is an even bigger target.`},
+  {t:`Float serve to the libero in the middle.`,s:1,w:`The libero is their best passer. You'd be serving into their strength.`},
+  {t:`Swing as hard as you can at the sideline and go for an ace.`,s:0,w:`Power with no target mostly makes errors. A service error is a free point for them.`}],
+ rule:`Serve a person, not just a spot.`},
+
+{id:'hit',cat:'Hitting',title:'Beat the block',
+ players:[u(8,1.3,'OH',1),u(7.6,4.8,'S'),o(9.9,1.5,'B'),o(9.9,3.1,'B'),o(9.9,7.3,'F'),o(16.5,1.5,'D'),o(16.5,4.5,'D'),o(16.5,7.5,'D')],
+ ball:[8.7,0.7],
+ text:`The set is up and you're the hitter (OH). Two tall blockers are sealed tight with their hands high. Their back row is standing <b>deep</b>, and nobody is covering the <b>short part of the court</b> just behind the block.`,
+ opts:[
+  {t:`Take a soft, controlled swing and place a shot into the open short court behind the block.`,s:3,w:`A tight block is hard to hit through. With the back row deep, the open space is short. Placement beats power here.`},
+  {t:`Hit the ball off the block's outside hand so it goes out of bounds.`,s:2,w:`Using the block is a smart way to beat a good one, but it needs accuracy and can easily go wrong.`},
+  {t:`Hit a high shot to the deep corner.`,s:1,w:`Their back row is deep, so players are waiting right there for an easy dig.`},
+  {t:`Swing as hard as you can into the middle of the block.`,s:0,w:`Hitting hard into a sealed block is how you get stuffed. Power is not a plan.`}],
+ rule:`Hit where they aren't, not where they are.`},
+
+{id:'block',cat:'Blocking',title:'Where is the set going?',
+ players:[u(8.2,1.5,'OH'),u(8.2,4.5,'MB',1),u(8.2,7.5,'RS'),o(12.6,3,'S'),o(10.7,4.4,'MB'),o(10.7,7.4,'OH'),o(10.7,1.5,'RS'),...back()],
+ ball:[13.6,2.4],arrows:[{a:[15,4.4],b:[13.9,2.7]}],
+ text:`You're the middle blocker (MB). Their pass was <b>poor</b>. It drifted far off the net (about 3 meters), so their setter (S) is deep in the court. Their middle hitter wants a quick set.`,
+ opts:[
+  {t:`Slide to the outside with your outside blocker to build a double block.`,s:3,w:`A bad pass means the setter can't run a fast middle set. The set is most likely going outside, so get a block there.`},
+  {t:`Stay at the net, read the setter's hands, then release to the hitter.`,s:2,w:`Reading is a good habit, but you may arrive late to the outside.`},
+  {t:`Jump at the setter in case she dumps.`,s:1,w:`A dump from deep and off balance is possible, but it's the least likely option.`},
+  {t:`Jump with their quick middle hitter.`,s:0,w:`A quick middle attack needs a good pass. If you commit to the middle, you give up the outside.`}],
+ rule:`Pass quality tells you where the set is going.`},
+
+{id:'call',cat:'Defense & Teamwork',title:'Whose ball?',
+ players:[u(4,2.4,'OH',1),u(3.2,5.4,'L'),u(2.6,7.8,'D'),u(8.2,1.6,'B'),u(8.2,4.5,'MB'),u(8.2,7.4,'B'),o(9.9,4.3,'MB'),o(10.6,1.5,'F'),o(10.6,7.4,'F'),...back()],
+ ball:[6.2,3.7],arrows:[{a:[9.9,4.3],b:[6.5,3.7],d:1}],
+ text:`Their middle tipped the ball short and it's dropping in the middle-left of your court. <b>Nobody has called it yet.</b> You (OH) are one step closer than your libero (L).`,
+ opts:[
+  {t:`Call "Mine!" loudly and go get it.`,s:3,w:`The closest player who can get under the ball takes it and says so early. A loud call gives everyone else a clear job.`},
+  {t:`Call "Yours!" and step back so the libero can take it.`,s:1,w:`That can work if she's in a much better spot. Here she's farther away, and your late call makes her scramble.`},
+  {t:`Go for it silently. You're closest, so she'll see you.`,s:1,w:`Right idea, wrong habit. Without a call, two players can still go for the same ball.`},
+  {t:`Wait to see what she does.`,s:0,w:`Hesitation is how balls hit the floor between two players.`}],
+ rule:`Call it early, call it loud: "Mine!"`},
+
+{id:'gp',cat:'Serving',title:'Game point',
+ players:[u(0.3,4.5,'SV',1),o(10.6,1.4,'S'),o(11.3,4.5,'MB'),o(10.8,7.5,'OH'),o(15.2,7.2,'D'),o(14.6,4.5,'L'),o(15.2,2,'#1')],
+ ball:[1.2,3.9],
+ text:`It's <b>24–23</b>. You lead and you're serving for the set. Your numbers today: <b>float serve 9 in out of 10</b>, <b>jump serve 4 in out of 10</b>. Their libero (L) passes everything. Their back-right passer <b>#1</b> (top of the picture) has had a rough day.`,
+ opts:[
+  {t:`Float serve to #1, in bounds.`,s:3,w:`Big moment: use your most reliable serve and aim it at the player most likely to struggle.`},
+  {t:`Float serve to the middle of the court, nice and safe.`,s:2,w:`Safe and in, but you aren't putting any pressure on a weak spot.`},
+  {t:`Jump serve and go for the ace.`,s:1,w:`It goes in only 4 of 10 times. At game point, a miss hands them the point.`},
+  {t:`Soft underhand serve so it can't miss.`,s:1,w:`It's in, but it gives them an easy pass and a full offense.`}],
+ rule:`Big moment? Pick your most reliable serve and a smart target.`},
+
+{id:'oos',cat:'Hitting',title:'Out of system',
+ players:[u(7.6,1.4,'OH',1),u(4.2,4.6,'S'),u(7,4.2,'MB'),u(7,7.5,'RS'),u(2.5,7.5,'L'),o(9.9,1.5,'B'),o(9.9,3.1,'B'),o(9.9,7,'F'),o(15.8,1.2,'D'),o(15.8,7.8,'D'),o(12.6,4.5,'L')],
+ ball:[7,0.9],arrows:[{a:[4.4,4.4],b:[6.8,1.3],d:1}],
+ text:`Your team's dig was off target, so the set you're getting is <b>high and from deep in the court</b>. Two tall blockers are ready. Their libero (L) is standing mid-court, and there's a <b>gap deep in the middle</b> between their back-row players. Your teammates need a second to get into coverage.`,
+ opts:[
+  {t:`Hit a controlled shot with a high arc to the deep middle gap.`,s:3,w:`When you're out of system, keep the ball alive, hit an open spot, and give your team time to get ready. This is not the moment for a big swing.`},
+  {t:`Hit off the block's outside hand to try to put it out of bounds.`,s:2,w:`A reasonable out-of-system play, but you need accuracy. If it just gets blocked, the point is gone.`},
+  {t:`Push it softly to the middle where their libero is standing.`,s:1,w:`The ball is in play, but you aimed at the best passer, so they get an easy first ball.`},
+  {t:`Swing as hard as possible and prove you can beat the block.`,s:0,w:`Hard swing + bad set + two blockers is a recipe for a block or an error.`}],
+ rule:`Out of system? Keep the ball alive and give your team time.`},
+
+{id:'cover',cat:'Defense & Teamwork',title:'Cover your hitter',
+ players:[u(8,1.4,'OH'),u(7,3.7,'MB'),u(7.6,5.8,'S'),u(7,7.6,'RS',1),u(3,1.8,'D'),u(3,4.6,'L'),u(3,7.5,'D'),o(9.9,1.5,'B'),o(9.9,3.1,'B'),o(9.9,7.2,'F'),...back()],
+ ball:[8.7,0.8],
+ text:`Your outside hitter (OH) is about to swing against a double block. You are the right-side player (RS) and you are <b>not attacking</b> on this play. The ball is already in the air.`,
+ opts:[
+  {t:`Move close behind your hitter, low and ready to dig a block touch.`,s:3,w:`Balls that bounce back off the block come down right behind the hitter. Teams that cover win those long rallies.`},
+  {t:`Stay where you are and watch.`,s:1,w:`You won't be in a position to get a ball that comes off the block.`},
+  {t:`Start backing up for the next point.`,s:1,w:`Too early. The rally isn't over, and a block touch will land close to the net.`},
+  {t:`Look over at the bench for a signal.`,s:0,w:`Eyes on the ball. Anything off the block happens in a second.`}],
+ rule:`Great teams cover every hitter.`},
+
+{id:'pattern',cat:'Defense & Teamwork',title:'Read the pattern',
+ players:[u(8.2,1.6,'F'),u(8.2,6.2,'B'),u(8.2,7.8,'B'),u(4.5,4.5,'D',1),u(2.4,1.4,'D'),u(2.6,7.6,'D'),o(9.9,7.4,'#9'),o(10.6,3,'S'),o(9.9,4.4,'MB'),o(9.9,1.5,'RS'),...back()],
+ ball:[10.6,6.9],
+ arrows:[{a:[9.9,7.2],b:[5,2.6],d:1,c:'#ffffffaa'},{a:[9.9,7.2],b:[4.2,3.4],d:1,c:'#ffffffaa'},{a:[9.9,7.2],b:[5.6,3.2],d:1,c:'#ffffffaa'},{a:[9.9,7.2],b:[4.8,2.2],d:1,c:'#ffffffaa'},{a:[9.9,7.4],b:[1.2,8.6],d:1,c:'#ffffff66'}],
+ text:`Their outside hitter (<b>#9</b>) has hit sharp <b>cross-court 4 of her last 5 swings</b> (the dotted arrows). Your two blockers are taking away the line. You are the middle-back defender (D) and the set is going to #9 again.`,
+ opts:[
+  {t:`Shift a step or two toward the cross-court lane, low and ready.`,s:3,w:`You noticed a pattern and used it. Your blockers already cover the line, so your best spot is where the ball usually goes.`},
+  {t:`Take a small step up toward the net to cover tips.`,s:1,w:`A tip is possible, but the pattern says hard cross-court. Don't give up your best chance to dig a hard swing.`},
+  {t:`Stay exactly in your base spot.`,s:1,w:`Base position is a starting point. You have good information, so use it.`},
+  {t:`Move over to the sideline to help with the line.`,s:0,w:`Your blockers already take the line. You'd leave the area where she actually hits.`}],
+ rule:`Notice patterns, then adjust.`},
+
+{id:'mind',cat:'Mindset',title:'Momentum swing',board:{us:14,opp:19},
+ text:`You're down <b>14–19</b> after the other team scored 5 points in a row. Your teammate <b>#4</b> just missed a pass and has her head down. You are the setter, and the next serve is about to happen.`,
+ opts:[
+  {t:`Take a breath, say a quick cue like "next ball," give #4 a high-five, and get ready.`,s:3,w:`Fast resets stop runs. A short routine plus a quick word to a teammate helps everyone's head get back in the game.`},
+  {t:`Make sure your most reliable hitter gets the next set.`,s:2,w:`A smart volleyball choice, but it ignores your teammate's mood and the team's energy.`},
+  {t:`Try something new and tricky every ball to surprise them.`,s:1,w:`Fancy plays when you're behind lead to more errors. Simple and consistent wins runs back.`},
+  {t:`Tell #4 to stop making mistakes.`,s:0,w:`Blame makes the next error more likely and the whole team tighter.`}],
+ rule:`Next ball. Reset fast and lift each other up.`},
+
+{id:'free',cat:'Blocking',title:'Free ball!',
+ players:[u(8.3,1.6,'OH'),u(8.3,4.5,'MB',1),u(8.3,7.4,'RS'),u(3,1.8,'D'),u(3,4.6,'L'),u(3,7.6,'S'),o(12.6,4.6,'#6'),o(10.8,1.6,'F'),o(10.8,7.4,'F'),o(15.5,1.6,'D'),o(15.5,7.4,'D')],
+ ball:[11.9,4.2],arrows:[{a:[11.9,4.2],b:[9.8,4.2],d:1}],
+ text:`The other team's pass was off balance. Their player (#6) is pushing it back over with low arms and <b>nobody is approaching to hit</b>. It's a <b>free ball</b>. You are the middle blocker (MB) at the net.`,
+ opts:[
+  {t:`Drop off the net, call "Free!" and move to your attack spot.`,s:3,w:`There's no hitter to block. Calling it lets the whole team switch from blocking to getting ready to attack. That's fast transition.`},
+  {t:`Run back to pass the ball yourself.`,s:1,w:`That makes confusion with your back-row passers, and you're out of position for your attack.`},
+  {t:`Stay up and jump to block anyway.`,s:1,w:`Wasted energy. A weak free ball is a passing job, not a blocking job.`},
+  {t:`Wait to see where it goes.`,s:0,w:`Waiting makes you late to your attack. Transition starts as soon as you see it's a free ball.`}],
+ rule:`Free ball? Get out of block mode and into attack mode.`}
+];
+
+/* ---------- drawing ---------- */
+function court(s){
+  if(s.board){const b=s.board;return `<svg viewBox="0 0 360 200" role="img" aria-label="Scoreboard: you ${b.us}, opponent ${b.opp}"><rect width="360" height="200" rx="12" fill="#10233b"/>
+  <text x="95" y="48" text-anchor="middle" fill="#a6b8d1" font-size="16" font-weight="700">YOUR TEAM</text><text x="95" y="130" text-anchor="middle" fill="#6aa0ff" font-size="84" font-weight="900">${b.us}</text>
+  <text x="180" y="116" text-anchor="middle" fill="#a6b8d1" font-size="28">–</text>
+  <text x="265" y="48" text-anchor="middle" fill="#a6b8d1" font-size="16" font-weight="700">OPPONENT</text><text x="265" y="130" text-anchor="middle" fill="#ff7b80" font-size="84" font-weight="900">${b.opp}</text>
+  <text x="180" y="178" text-anchor="middle" fill="#ffd23f" font-size="16" font-weight="700">Opponent is on a 5–0 run</text></svg>`}
+  let h=`<svg viewBox="0 0 360 200" role="img" aria-label="Top-down court diagram. Your team is blue on the left, the opponent is red on the right, and the net is in the middle."><defs><marker id="ah" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0L7,3.5L0,7z" fill="#fff"/></marker></defs>
+  <rect width="360" height="200" rx="12" fill="#17314f"/>
+  <rect x="18" y="19" width="324" height="162" fill="#d9a05b"/>
+  <rect x="18" y="19" width="324" height="162" fill="none" stroke="#fff" stroke-width="2"/>
+  <line x1="126" y1="19" x2="126" y2="181" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/>
+  <line x1="234" y1="19" x2="234" y2="181" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/>
+  <line x1="180" y1="12" x2="180" y2="188" stroke="#fff" stroke-width="3.5"/>
+  <text x="99" y="13" text-anchor="middle" fill="#a6b8d1" font-size="8" font-weight="700">YOUR TEAM</text>
+  <text x="261" y="13" text-anchor="middle" fill="#a6b8d1" font-size="8" font-weight="700">OPPONENT</text>
+  <text x="180" y="198" text-anchor="middle" fill="#a6b8d1" font-size="7">NET</text>`;
+  (s.arrows||[]).forEach(a=>{h+=`<line x1="${X(a.a[0])}" y1="${Y(a.a[1])}" x2="${X(a.b[0])}" y2="${Y(a.b[1])}" stroke="${a.c||'#fff'}" stroke-width="2" ${a.d?'stroke-dasharray="4 3"':''} marker-end="url(#ah)"/>`});
+  (s.players||[]).forEach(p=>{
+    const cx=X(p.x),cy=Y(p.y),col=p.t==='u'?'#2f6df6':'#e5484d';
+    h+=`<circle cx="${cx}" cy="${cy}" r="9.5" fill="${col}" stroke="${p.you?'#ffd23f':'#fff'}" stroke-width="${p.you?3.2:1.4}"/><text x="${cx}" y="${cy+2.7}" text-anchor="middle" fill="#fff" font-size="${p.l.length>2?6.2:7.6}" font-weight="800">${esc(p.l)}</text>`;
+    if(p.you)h+=`<text x="${cx}" y="${cy+20}" text-anchor="middle" fill="#fff" stroke="#17314f" stroke-width="2.4" paint-order="stroke" font-size="8" font-weight="900">YOU</text>`;
+  });
+  if(s.ball)h+=`<circle cx="${X(s.ball[0])}" cy="${Y(s.ball[1])}" r="4.8" fill="#fff" stroke="#111" stroke-width="1.4"/>`;
+  return h+'</svg>';
+}
+
+/* ---------- game state ---------- */
+let cfg={mode:'practice',len:6}, G=null, timerId=null, locked=false, order=[];
+const BEST_KEY='courtsense-best';
+const getBest=()=>{try{return +localStorage.getItem(BEST_KEY)||0}catch(e){return 0}};
+const setBest=v=>{try{localStorage.setItem(BEST_KEY,v)}catch(e){}};
+
+function show(id){['start','play','result'].forEach(x=>$(x).hidden=x!==id);window.scrollTo(0,0)}
+function seg(id,key,parse){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$(id).children].forEach(c=>c.classList.toggle('on',c===b));cfg[key]=parse(b.dataset.v)})}
+seg('modeSeg','mode',v=>v);seg('lenSeg','len',v=>+v);
+$('goBtn').onclick=start;
+function refreshBest(){const b=getBest();$('bestTxt').textContent=b?`Your best: ${b}%`:''}
+
+function start(){
+  G={q:shuffle(SCEN).slice(0,cfg.len),i:0,score:0,max:0,streak:0,bestStreak:0,log:[]};
+  show('play');showQ();
+}
+
+function showQ(){
+  const s=G.q[G.i];locked=false;
+  $('prog').textContent=`Play ${G.i+1} of ${G.q.length}`;
+  $('scoreTxt').textContent=`${G.score} pts`+(G.streak>1?` · ${G.streak} in a row`:'');
+  $('pfill').style.width=(G.i/G.q.length*100)+'%';
+  $('skill').textContent=s.cat;$('qtitle').textContent=s.title;
+  $('court').innerHTML=court(s);$('sit').innerHTML=s.text;
+  order=shuffle(s.opts.map((_,i)=>i));
+  $('opts').innerHTML=order.map((oi,k)=>`<button class="opt" data-k="${k}"><div class="row"><span class="k">${k+1}</span><span class="otxt">${esc(s.opts[oi].t)}</span></div></button>`).join('');
+  $('fb').hidden=true;$('fb').innerHTML='';
+  clearInterval(timerId);
+  if(cfg.mode==='timed'){
+    $('timer').hidden=false;const total=15000,t0=Date.now();
+    const tick=()=>{const left=Math.max(0,total-(Date.now()-t0));$('tfill').style.width=(left/total*100)+'%';$('tbar').classList.toggle('low',left<5000);$('ttxt').textContent=Math.ceil(left/1000)+' s';if(left<=0){clearInterval(timerId);choose(-1)}};
+    tick();timerId=setInterval(tick,100);
+  }else $('timer').hidden=true;
+}
+
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b&&!locked)choose(+b.dataset.k)});
+
+function choose(k){
+  if(locked)return;locked=true;clearInterval(timerId);
+  const s=G.q[G.i],picked=k>=0?s.opts[order[k]]:null,pts=picked?picked.s:0;
+  G.score+=pts;G.max+=3;
+  if(pts===3){G.streak++;G.bestStreak=Math.max(G.bestStreak,G.streak)}else G.streak=0;
+  G.log.push({s,pts,picked:!!picked});
+  [...$('opts').children].forEach((btn,idx)=>{
+    const op=s.opts[order[idx]],[lab,cls]=RATE[op.s];
+    btn.disabled=true;btn.classList.add('r'+op.s);
+    if(idx===k)btn.classList.add('mine');else btn.classList.add('dim');
+    btn.insertAdjacentHTML('beforeend',`<div class="why"><span class="tag ${cls}">${lab}</span>${idx===k?'<span class="pick">Your pick</span> ':''}${esc(op.w)}</div>`);
+  });
+  const head=!picked?`Time's up! In a match the ball doesn't wait.`:pts===3?'Great read! +3':pts===2?'Good option. +2':pts===1?'Risky choice. +1':'Not this time. +0';
+  const sub=!picked?'Look at the answers above. Next time, start with the ball and who is open.':pts===3?'You saw what the play was asking for.':'Read the reasons above and compare them with what you saw on the court.';
+  const last=G.i===G.q.length-1;
+  $('scoreTxt').textContent=`${G.score} pts`+(G.streak>1?` · ${G.streak} in a row`:'');
+  $('fb').innerHTML=`<h3>${head}</h3><p style="margin:0">${sub}</p><div class="rule"><b>Coach's rule:</b> ${esc(s.rule)}</div><button class="btn" id="nextBtn">${last?'See my results':'Next play'}</button>`;
+  $('fb').hidden=false;$('nextBtn').onclick=next;
+  try{$('fb').scrollIntoView({behavior:'smooth',block:'nearest'});$('fb').focus({preventScroll:true})}catch(e){}
+}
+
+function next(){G.i++;G.i>=G.q.length?results():showQ()}
+
+document.addEventListener('keydown',e=>{
+  if($('play').hidden)return;
+  if(!locked&&/^[1-4]$/.test(e.key)){const b=$('opts').children[+e.key-1];if(b)choose(+e.key-1)}
+  else if(locked&&e.key==='Enter'&&document.activeElement.tagName!=='BUTTON'){next()}
+});
+
+function results(){
+  clearInterval(timerId);
+  const pct=Math.round(G.score/G.max*100),prev=getBest();
+  if(pct>prev)setBest(pct);
+  const tier=pct>=85?['Court general','You read the game like a veteran.']:pct>=65?['Smart player','Strong decisions. A few reads to sharpen.']:pct>=45?['Reading the game','You are building your court sense. Review the reasons below.']:['Rookie reads, keep going!','Everyone starts here. Play again and watch what changes.'];
+  const cats={};G.log.forEach(l=>{const c=cats[l.s.cat]=cats[l.s.cat]||{g:0,m:0};c.g+=l.pts;c.m+=3});
+  const rows=Object.entries(cats).map(([n,c])=>({n,r:c.g/c.m,g:c.g,m:c.m})).sort((a,b)=>a.r-b.r);
+  const focus=rows[0]&&rows[0].r<1?rows[0].n:null;
+  const miss=G.log.filter(l=>l.pts<3);
+  $('result').innerHTML=`<div class="card" style="text-align:center">
+    <div class="muted">Your court sense</div><div class="big">${pct}%</div><div class="title2">${tier[0]}</div><p class="muted" style="margin:6px 0 0">${tier[1]}</p>
+    <p style="margin:10px 0 0">${G.score} of ${G.max} points · longest streak of best reads: <b>${G.bestStreak}</b>${pct>prev&&prev?' · <b style="color:var(--accent)">New personal best!</b>':''}</p></div>
+  <div class="card"><h3>By skill</h3>${rows.map(r=>`<div class="cat"><div class="l"><span>${esc(r.n)}</span><span class="muted">${r.g}/${r.m}</span></div><div class="b"><i style="width:${r.r*100}%"></i></div></div>`).join('')}
+    ${focus?`<p style="margin:12px 0 0"><b>Next focus:</b> ${esc(focus)}. Play again and think about it first.</p>`:`<p style="margin:12px 0 0"><b>Perfect round!</b> Try Game speed mode or the full game.</p>`}</div>
+  ${miss.length?`<div class="card"><h3>Review: what was the best play?</h3>${miss.map(l=>{const best=l.s.opts.find(o=>o.s===3);return `<div class="rev"><b>${esc(l.s.title)}</b> <span class="chip" style="margin-left:6px">${esc(l.s.cat)}</span><div style="margin-top:4px">${esc(best.t)}</div><div class="muted" style="margin-top:2px">${esc(l.s.rule)}</div></div>`}).join('')}</div>`:''}
+  <details class="card"><summary>Talk it over with a teammate or coach</summary><ul>
+    <li>Which play did you almost pick a different answer on? What made you change your mind?</li>
+    <li>Which "Coach's rule" could you use at your next practice?</li>
+    <li>When did you feel rushed? What is the first thing you look at when time is short?</li></ul></details>
+  <div class="actions"><button class="btn" id="againBtn">Play again</button><button class="btn ghost" id="homeBtn">Change settings</button></div>`;
+  show('result');
+  $('againBtn').onclick=start;$('homeBtn').onclick=()=>{refreshBest();show('start')};
+}
+refreshBest();
+</script>
+</body>
+</html>
